@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Driftwood Folk Revival</title>
+<meta name="description" content="Driftwood Folk Revival – folkband. Optredens, muziek en boekingen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --bg: #15130F;
+    --bg-2: #1E1B16;
+    --card: #1F1C17;
+    --text: #EDE6DA;
+    --muted: #9C9283;
+    --soft: #CFC5B5;
+    --line: #2E2A23;
+    --accent: #E9A85A;
+    --accent-hover: #F6C68A;
+    --font-kop: 'Cormorant Garamond', Georgia, serif;
+    --font-tekst: 'Inter', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-tekst); line-height: 1.5; }
+  a { color: var(--accent); }
+  a:hover { color: var(--accent-hover); }
+  img { max-width: 100%; display: block; }
+  .serif { font-family: var(--font-kop); font-weight: 500; }
+  .logo img { height: 44px; width: auto; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+
+  /* Hero */
+  .hero { position: relative; min-height: 92vh; display: flex; flex-direction: column; background: var(--bg-2) center / cover no-repeat; }
+  .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(21,19,15,.55) 0%, rgba(21,19,15,.35) 45%, rgba(21,19,15,.9) 100%); }
+  .nav { position: relative; width: 100%; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; padding-top: 28px; padding-bottom: 28px; }
+  .logo { font-size: 13px; letter-spacing: .3em; text-transform: uppercase; font-weight: 600; color: var(--text); text-decoration: none; }
+  .nav nav { display: flex; flex-wrap: wrap; gap: 28px; }
+  .nav nav a { color: var(--text); text-decoration: none; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+  .nav nav a:hover { color: var(--accent); }
+  .hero-body { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 22px; padding: 40px 32px 96px; }
+  .hero h1 { margin: 0; font-size: clamp(56px, 10vw, 112px); line-height: .95; letter-spacing: -.01em; }
+  .hero h1 em { color: var(--accent); }
+  .hero p { margin: 0; font-size: 18px; color: var(--soft); max-width: 560px; }
+  .btn { display: inline-block; background: var(--accent); color: var(--bg); padding: 16px 30px; border-radius: 4px; text-decoration: none; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; font-size: 14px; }
+  .btn:hover { background: var(--accent-hover); color: var(--bg); }
+
+  section { padding: 96px 0; }
+  h2 { margin: 0 0 36px; font-size: clamp(40px, 6vw, 56px); text-align: center; }
+
+  /* Agenda (Bandsintown) */
+  #tour .wrap { max-width: 1000px; }
+  .bit-holder { min-height: 120px; }
+  .bit-fallback { text-align: center; color: var(--muted); }
+
+  /* Muziek */
+  #luister { background: var(--bg-2); }
+  .releases { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; }
+  .release { display: flex; flex-direction: column; gap: 12px; color: var(--text); text-decoration: none; }
+  .release .cover { aspect-ratio: 1; background: #2A261F; border-radius: 4px; object-fit: cover; width: 100%; }
+  .release .title { font-size: 26px; }
+  .release .meta { font-size: 14px; color: var(--muted); }
+  .release:hover .title { color: var(--accent); }
+
+  /* Verhaal */
+  #verhaal .wrap { max-width: 800px; text-align: center; }
+  .story { font-size: clamp(21px, 2.6vw, 26px); line-height: 1.55; color: var(--soft); white-space: pre-line; margin: 0; }
+  .members { margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 28px; }
+  .member img, .member .ph { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; margin: 0 auto 12px; background: #2A261F; }
+  .member .name { font-weight: 600; }
+  .member .role { font-size: 14px; color: var(--muted); }
+
+  /* Footer */
+  footer { border-top: 1px solid var(--line); padding: 56px 0; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center; }
+  .label { font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 6px; }
+  .mail { font-size: 20px; }
+  .socials { display: flex; flex-wrap: wrap; gap: 22px; font-size: 14px; }
+  .copy { width: 100%; font-size: 13px; color: var(--muted); }
+
+  @media (max-width: 600px) {
+    .wrap { padding: 0 20px; }
+    section { padding: 72px 0; }
+    .nav nav { gap: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="wrap nav">
+    <a class="logo" href="#top" id="logo">DFR</a>
+    <nav aria-label="Hoofdmenu">
+      <a href="#tour" data-kop="menu_tour">Tour</a>
+      <a href="#luister" data-kop="menu_luister">Luister</a>
+      <a href="#verhaal" data-kop="menu_verhaal">Verhaal</a>
+      <a href="#contact" data-kop="menu_contact">Contact</a>
+    </nav>
+  </div>
+  <div class="hero-body">
+    <h1 class="serif"><span data-text="bandnaam_regel1">Driftwood</span><br><em data-text="bandnaam_regel2">Folk Revival</em></h1>
+    <p data-text="slogan"></p>
+    <a class="btn" id="hero-knop" href="#luister">Luister</a>
+  </div>
+</header>
+
+<main>
+  <section id="tour">
+    <div class="wrap">
+      <h2 class="serif" data-kop="tour">Op tour</h2>
+      <div class="bit-holder" id="bit-holder">
+        <p class="bit-fallback">Agenda wordt geladen…</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="luister">
+    <div class="wrap">
+      <h2 class="serif" data-kop="luister">Luister</h2>
+      <div class="releases" id="releases"></div>
+    </div>
+  </section>
+
+  <section id="verhaal">
+    <div class="wrap">
+      <h2 class="serif" data-kop="verhaal">Ons verhaal</h2>
+      <p class="story serif" data-text="verhaal"></p>
+      <div class="members" id="leden"></div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div>
+      <span class="label" data-kop="contact">Boekingen &amp; pers</span>
+      <a class="mail" id="mail" href="#"></a>
+    </div>
+    <nav class="socials" id="socials" aria-label="Sociale media"></nav>
+    <div class="copy">© <span id="jaar"></span> <span data-text="bandnaam">Driftwood Folk Revival</span></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Alle inhoud staat in content/site.json en wordt via Pages CMS bewerkt.
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+  function safeUrl(u) {
+    if (!u) return '';
+    return /^(https?:|mailto:|\/|#)/i.test(u) ? u : '';
+  }
+
+  // Lettertypes die in Pages CMS te kiezen zijn, met de gewichten die Google Fonts voor elk heeft.
+  var FONTS = {
+    'Cormorant Garamond': ['serif', 'ital,wght@0,500;0,600;1,500'],
+    'Playfair Display': ['serif', 'ital,wght@0,400;0,600;1,400'],
+    'Fraunces': ['serif', 'ital,wght@0,400;0,600;1,400'],
+    'DM Serif Display': ['serif', 'ital@0;1'],
+    'Libre Baskerville': ['serif', 'ital,wght@0,400;0,700;1,400'],
+    'Lora': ['serif', 'ital,wght@0,400;0,600;1,400'],
+    'EB Garamond': ['serif', 'ital,wght@0,400;0,600;1,400'],
+    'Abril Fatface': ['serif', ''],
+    'Alfa Slab One': ['serif', ''],
+    'Bebas Neue': ['sans-serif', ''],
+    'Oswald': ['sans-serif', 'wght@400;500;600'],
+    'Josefin Sans': ['sans-serif', 'ital,wght@0,400;0,600;1,400'],
+    'Inter': ['sans-serif', 'wght@400;500;600'],
+    'Work Sans': ['sans-serif', 'wght@400;500;600'],
+    'Karla': ['sans-serif', 'wght@400;500;700'],
+    'Lato': ['sans-serif', 'wght@400;700'],
+    'Nunito Sans': ['sans-serif', 'wght@400;600'],
+    'Source Sans 3': ['sans-serif', 'wght@400;600']
+  };
+  function useFont(name, cssVar) {
+    var f = FONTS[name];
+    if (!f) return;
+    var link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = 'https://fonts.googleapis.com/css2?family=' + name.replace(/ /g, '+') + (f[1] ? ':' + f[1] : '') + '&display=swap';
+    document.head.appendChild(link);
+    document.documentElement.style.setProperty(cssVar, "'" + name + "', " + f[0]);
+  }
+  function isHex(v) { return /^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(v || ''); }
+
+  function render(c) {
+    useFont(c.lettertype_koppen, '--font-kop');
+    useFont(c.lettertype_tekst, '--font-tekst');
+    if (isHex(c.accentkleur)) {
+      document.documentElement.style.setProperty('--accent', c.accentkleur);
+      document.documentElement.style.setProperty('--accent-hover', c.accentkleur);
+    }
+    if (c.bandnaam) document.title = c.bandnaam;
+
+    var logo = document.getElementById('logo');
+    if (c.logo_afbeelding) {
+      logo.textContent = '';
+      var li = el('img'); li.src = c.logo_afbeelding; li.alt = c.bandnaam || 'Logo'; logo.appendChild(li);
+    } else if (c.logo_tekst) {
+      logo.textContent = c.logo_tekst;
+    }
+    var k = c.kopjes || {};
+    document.querySelectorAll('[data-kop]').forEach(function (n) {
+      var v = k[n.getAttribute('data-kop')];
+      if (v) n.textContent = v;
+    });
+
+    document.querySelectorAll('[data-text]').forEach(function (n) {
+      var v = c[n.getAttribute('data-text')];
+      if (v) n.textContent = v;
+    });
+
+    if (c.hero_foto) {
+      document.querySelector('.hero').style.backgroundImage = 'url("' + encodeURI(c.hero_foto) + '")';
+    }
+
+    var knop = document.getElementById('hero-knop');
+    if (c.knop_tekst) knop.textContent = c.knop_tekst;
+    if (safeUrl(c.knop_link)) knop.href = c.knop_link;
+
+    // Releases
+    var rel = document.getElementById('releases');
+    (c.releases || []).forEach(function (r) {
+      var a = el(safeUrl(r.link) ? 'a' : 'div', 'release');
+      if (safeUrl(r.link)) { a.href = r.link; a.target = '_blank'; a.rel = 'noopener'; }
+      if (r.hoes) { var img = el('img', 'cover'); img.src = r.hoes; img.alt = 'Hoes van ' + (r.titel || 'release'); img.loading = 'lazy'; a.appendChild(img); }
+      else { a.appendChild(el('div', 'cover')); }
+      a.appendChild(el('div', 'title serif', r.titel));
+      if (r.info) a.appendChild(el('div', 'meta', r.info));
+      rel.appendChild(a);
+    });
+    if (!rel.children.length) document.getElementById('luister').hidden = true;
+
+    // Bandleden
+    var leden = document.getElementById('leden');
+    (c.bandleden || []).forEach(function (m) {
+      var d = el('div', 'member');
+      if (m.foto) { var img = el('img'); img.src = m.foto; img.alt = m.naam || ''; img.loading = 'lazy'; d.appendChild(img); }
+      else d.appendChild(el('div', 'ph'));
+      d.appendChild(el('div', 'name', m.naam));
+      if (m.instrument) d.appendChild(el('div', 'role', m.instrument));
+      leden.appendChild(d);
+    });
+
+    // Contact
+    var mail = document.getElementById('mail');
+    if (c.email) { mail.textContent = c.email; mail.href = 'mailto:' + c.email; }
+
+    var s = c.socials || {};
+    var soc = document.getElementById('socials');
+    [['Instagram', s.instagram], ['Facebook', s.facebook], ['Spotify', s.spotify], ['YouTube', s.youtube], ['Bandcamp', s.bandcamp]]
+      .forEach(function (p) {
+        if (!safeUrl(p[1])) return;
+        var a = el('a', '', p[0]); a.href = p[1]; a.target = '_blank'; a.rel = 'noopener'; soc.appendChild(a);
+      });
+
+    if (c.seo_omschrijving) document.querySelector('meta[name=description]').content = c.seo_omschrijving;
+
+    if (FONTS[c.lettertype_tekst]) c_font = c.lettertype_tekst;
+    if (isHex(c.accentkleur)) BIT_ACCENT = c.accentkleur;
+    loadBandsintown(c.bandsintown_artiest);
+  }
+
+  // Agenda: Bandsintown-widget. Optredens voer je in via Bandsintown for Artists (app of website).
+  var c_font = '';
+  var BIT_ACCENT = '#E9A85A';
+  function loadBandsintown(artist) {
+    var holder = document.getElementById('bit-holder');
+    if (!artist) {
+      holder.innerHTML = '';
+      holder.appendChild(el('p', 'bit-fallback', 'Binnenkort nieuwe optredens.'));
+      return;
+    }
+    holder.innerHTML = '';
+    var a = document.createElement('a');
+    a.className = 'bit-widget-initializer';
+    var opts = {
+      'artist-name': artist,
+      'background-color': 'rgba(0,0,0,0)',
+      'text-color': '#EDE6DA',
+      'separator-color': '#2E2A23',
+      'link-color': BIT_ACCENT,
+      'link-text-color': '#15130F',
+      'popup-background-color': '#1F1C17',
+      'font': c_font || 'Inter',
+      'display-local-dates': 'true',
+      'language': 'nl'
+    };
+    Object.keys(opts).forEach(function (k) { a.setAttribute('data-' + k, opts[k]); });
+    holder.appendChild(a);
+    var sc = document.createElement('script');
+    sc.charset = 'utf-8';
+    sc.src = 'https://widgetv3.bandsintown.com/main.min.js';
+    document.body.appendChild(sc);
+  }
+
+  document.getElementById('jaar').textContent = new Date().getFullYear();
+
+  fetch('content/site.json', { cache: 'no-cache' })
+    .then(function (r) { return r.json(); })
+    .then(render)
+    .catch(function () { loadBandsintown(''); });
+})();
+</script>
+</body>
+</html>

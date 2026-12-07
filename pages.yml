@@ -1,0 +1,148 @@
+media:
+  input: uploads
+  output: /uploads
+  extensions: [jpg, jpeg, png, webp, gif]
+
+content:
+  - name: website
+    label: Website-inhoud
+    type: file
+    path: content/site.json
+    fields:
+      - name: bandnaam
+        label: Bandnaam (tabblad en onderaan)
+        type: string
+      - name: logo_tekst
+        label: Logo-tekst linksboven
+        type: string
+      - name: logo_afbeelding
+        label: Logo als afbeelding (optioneel)
+        type: image
+        description: Upload je een logo, dan komt dat in plaats van de logo-tekst. Liefst een PNG of SVG met transparante achtergrond.
+      - name: bandnaam_regel1
+        label: Grote titel, regel 1
+        type: string
+      - name: bandnaam_regel2
+        label: Grote titel, regel 2 (in de accentkleur, schuin)
+        type: string
+      - name: lettertype_koppen
+        label: Lettertype voor titels en kopjes
+        type: select
+        options:
+          values: [Cormorant Garamond, Playfair Display, Fraunces, DM Serif Display, Libre Baskerville, Lora, EB Garamond, Abril Fatface, Alfa Slab One, Bebas Neue, Oswald, Josefin Sans]
+      - name: lettertype_tekst
+        label: Lettertype voor gewone tekst
+        type: select
+        options:
+          values: [Inter, Work Sans, Karla, Lato, Nunito Sans, Source Sans 3, Lora, EB Garamond]
+      - name: accentkleur
+        label: Accentkleur
+        type: string
+        description: Een kleurcode zoals #E9A85A (amber). Zoek op "color picker" om een code te vinden.
+      - name: kopjes
+        label: Menu en kopjes
+        type: object
+        fields:
+          - name: menu_tour
+            label: Menu – Tour
+            type: string
+          - name: menu_luister
+            label: Menu – Luister
+            type: string
+          - name: menu_verhaal
+            label: Menu – Verhaal
+            type: string
+          - name: menu_contact
+            label: Menu – Contact
+            type: string
+          - name: tour
+            label: Kopje agenda
+            type: string
+          - name: luister
+            label: Kopje muziek
+            type: string
+          - name: verhaal
+            label: Kopje verhaal
+            type: string
+          - name: contact
+            label: Kopje contact (onderaan)
+            type: string
+      - name: slogan
+        label: Zin onder de bandnaam
+        type: string
+      - name: hero_foto
+        label: Grote foto bovenaan
+        type: image
+        description: Liefst een liggende foto, minstens 2000 pixels breed.
+      - name: knop_tekst
+        label: Tekst op de knop
+        type: string
+      - name: knop_link
+        label: Link van de knop
+        type: string
+        description: Bijvoorbeeld een Spotify-link, of #luister om naar de muziek te scrollen.
+      - name: bandsintown_artiest
+        label: Artiestnaam op Bandsintown
+        type: string
+        description: Precies zoals op Bandsintown. De agenda zelf wijzig je in de Bandsintown for Artists-app.
+      - name: releases
+        label: Muziek
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{titel}'
+        fields:
+          - name: titel
+            label: Titel
+            type: string
+          - name: info
+            label: Jaar en soort
+            type: string
+            description: Bijvoorbeeld "2026 · Single"
+          - name: hoes
+            label: Hoes
+            type: image
+          - name: link
+            label: Link (Spotify, Bandcamp…)
+            type: string
+      - name: verhaal
+        label: Ons verhaal
+        type: text
+      - name: bandleden
+        label: Bandleden
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{naam}'
+        fields:
+          - name: naam
+            label: Naam
+            type: string
+          - name: instrument
+            label: Instrument
+            type: string
+          - name: foto
+            label: Foto
+            type: image
+      - name: email
+        label: E-mailadres voor boekingen
+        type: string
+      - name: socials
+        label: Sociale media (volledige links)
+        type: object
+        fields:
+          - name: instagram
+            type: string
+          - name: facebook
+            type: string
+          - name: spotify
+            type: string
+          - name: youtube
+            type: string
+          - name: bandcamp
+            type: string
+      - name: seo_omschrijving
+        label: Omschrijving voor Google
+        type: text
