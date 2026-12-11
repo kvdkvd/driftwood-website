@@ -16,9 +16,9 @@ content:
         label: Logo-tekst linksboven
         type: string
       - name: logo_afbeelding
-        label: Logo als afbeelding (optioneel)
+        label: Logo groot in de header (optioneel)
         type: image
-        description: Upload je een logo, dan komt dat in plaats van de logo-tekst. Liefst een PNG of SVG met transparante achtergrond.
+        description: Komt in plaats van de grote titel. Gebruik een lichte versie met transparante achtergrond (PNG of WebP).
       - name: bandnaam_regel1
         label: Grote titel, regel 1
         type: string
@@ -71,22 +71,41 @@ content:
         label: Zin onder de bandnaam
         type: string
       - name: hero_foto
-        label: Grote foto bovenaan
+        label: Foto bovenaan (zie je terwijl de video laadt)
         type: image
-        description: Liefst een liggende foto, minstens 2000 pixels breed.
+        description: Liggende foto, ongeveer 1600 pixels breed.
+      - name: hero_video
+        label: YouTube-video in de header
+        type: string
+        description: Plak een YouTube-link. Laat leeg om alleen de foto te tonen.
+      - name: video_begin
+        label: Video – begin
+        type: string
+        description: In minuten:seconden, bijvoorbeeld 5:00
+      - name: video_eind
+        label: Video – eind (daarna begint het stukje opnieuw)
+        type: string
+        description: In minuten:seconden, bijvoorbeeld 5:50
       - name: knop_tekst
-        label: Tekst op de knop
+        label: Knop rechtsonder in de header – tekst
         type: string
       - name: knop_link
-        label: Link van de knop
+        label: Knop rechtsonder in de header – link
         type: string
         description: Bijvoorbeeld een Spotify-link, of #luister om naar de muziek te scrollen.
       - name: bandsintown_artiest
         label: Artiestnaam op Bandsintown
         type: string
         description: Precies zoals op Bandsintown. De agenda zelf wijzig je in de Bandsintown for Artists-app.
+      - name: tour_foto
+        label: Foto bij de agenda
+        type: image
+      - name: tour_foto_omschrijving
+        label: Omschrijving van die foto (voor slechtzienden)
+        type: string
       - name: releases
-        label: Muziek
+        label: Muziek (singles en albums)
+        description: Voeg een nieuwe single toe met de knop onder de lijst. Sleep aan de puntjes om de volgorde te veranderen; de bovenste staat links op de site.
         type: object
         list:
           collapsible:
@@ -107,8 +126,19 @@ content:
             label: Link (Spotify, Bandcamp…)
             type: string
       - name: verhaal
-        label: Ons verhaal
+        label: Bandtekst (bio)
         type: text
+      - name: verhaal_foto
+        label: Foto naast het verhaal
+        type: image
+        description: Staande foto werkt het best.
+      - name: verhaal_foto_omschrijving
+        label: Omschrijving van die foto (voor slechtzienden)
+        type: string
+      - name: band_achtergrond
+        label: Achtergrondfoto bij De band
+        type: image
+        description: Wordt donker gemaakt zodat de tekst leesbaar blijft.
       - name: bandleden
         label: Bandleden
         type: object
@@ -128,6 +158,9 @@ content:
             type: image
       - name: email
         label: E-mailadres voor boekingen
+        type: string
+      - name: telefoon
+        label: Telefoonnummer (optioneel)
         type: string
       - name: socials
         label: Sociale media (volledige links)
