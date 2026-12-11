@@ -5,8 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Driftwood Folk Revival</title>
 <meta name="description" content="Driftwood Folk Revival – folkband. Optredens, muziek en boekingen.">
+<meta property="og:title" content="Driftwood Folk Revival">
+<meta property="og:image" content="/uploads/hero-poster.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://www.youtube.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap">
 <style>
   :root {
@@ -28,55 +31,76 @@
   a { color: var(--accent); }
   a:hover { color: var(--accent-hover); }
   img { max-width: 100%; display: block; }
+  [hidden] { display: none !important; }
   .serif { font-family: var(--font-kop); font-weight: 500; }
-  .logo img { height: 44px; width: auto; }
   .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-  /* Hero */
-  .hero { position: relative; min-height: 92vh; display: flex; flex-direction: column; background: var(--bg-2) center / cover no-repeat; }
-  .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(21,19,15,.55) 0%, rgba(21,19,15,.35) 45%, rgba(21,19,15,.9) 100%); }
-  .nav { position: relative; width: 100%; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; padding-top: 28px; padding-bottom: 28px; }
+  /* Header met video */
+  .hero { position: relative; height: 92vh; min-height: 560px; display: flex; flex-direction: column; overflow: hidden; background: var(--bg-2) center / cover no-repeat; }
+  .hero-video { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 1.2s ease; }
+  .hero-video.aan { opacity: 1; }
+  .hero-video iframe { position: absolute; top: 50%; left: 50%; border: 0;
+    width: max(100vw, 163.6vh); height: max(56.25vw, 92vh);
+    transform: translate(-50%, -50%) scale(1.2); }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(21,19,15,.6) 0%, rgba(21,19,15,.3) 40%, rgba(21,19,15,.92) 100%); }
+  .nav { position: relative; z-index: 2; width: 100%; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; padding-top: 28px; padding-bottom: 28px; }
   .logo { font-size: 13px; letter-spacing: .3em; text-transform: uppercase; font-weight: 600; color: var(--text); text-decoration: none; }
+  .logo img { height: 44px; width: auto; }
   .nav nav { display: flex; flex-wrap: wrap; gap: 28px; }
   .nav nav a { color: var(--text); text-decoration: none; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
   .nav nav a:hover { color: var(--accent); }
-  .hero-body { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 22px; padding: 40px 32px 96px; }
+  .hero-body { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 22px; padding: 24px 32px 80px; }
   .hero h1 { margin: 0; font-size: clamp(56px, 10vw, 112px); line-height: .95; letter-spacing: -.01em; }
   .hero h1 em { color: var(--accent); }
-  .hero p { margin: 0; font-size: 18px; color: var(--soft); max-width: 560px; }
-  .btn { display: inline-block; background: var(--accent); color: var(--bg); padding: 16px 30px; border-radius: 4px; text-decoration: none; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; font-size: 14px; }
+  .hero-logo { width: min(295px, 48vw); height: auto; filter: drop-shadow(0 2px 18px rgba(0,0,0,.45)); }
+  .hero p { margin: 0; font-size: 15px; color: #E4DCCD; letter-spacing: .22em; text-transform: uppercase; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: var(--bg); padding: 11px 18px; border-radius: 4px; text-decoration: none; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; font-size: 12px; }
+  .hero .btn { position: absolute; z-index: 3; right: 32px; bottom: 32px; }
   .btn:hover { background: var(--accent-hover); color: var(--bg); }
+  .btn svg { width: 13px; height: 13px; }
+  .hero p:empty { display: none; }
 
   section { padding: 96px 0; }
   h2 { margin: 0 0 36px; font-size: clamp(40px, 6vw, 56px); text-align: center; }
 
-  /* Agenda (Bandsintown) */
-  #tour .wrap { max-width: 1000px; }
+  /* Agenda */
+  #tour .wrap { max-width: 760px; }
+  .banner { width: 100%; aspect-ratio: 16 / 7; object-fit: cover; object-position: center 40%; border-radius: 6px; margin-bottom: 36px; }
   .bit-holder { min-height: 120px; }
   .bit-fallback { text-align: center; color: var(--muted); }
 
   /* Muziek */
   #luister { background: var(--bg-2); }
-  .releases { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; }
+  .releases { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px; }
   .release { display: flex; flex-direction: column; gap: 12px; color: var(--text); text-decoration: none; }
-  .release .cover { aspect-ratio: 1; background: #2A261F; border-radius: 4px; object-fit: cover; width: 100%; }
-  .release .title { font-size: 26px; }
+  .release .cover { aspect-ratio: 1; width: 100%; object-fit: cover; border-radius: 4px; background: #2A261F; transition: transform .3s ease; }
+  .release:hover .cover { transform: translateY(-4px); }
+  .release .title { font-size: 28px; line-height: 1.1; }
   .release .meta { font-size: 14px; color: var(--muted); }
   .release:hover .title { color: var(--accent); }
 
-  /* Verhaal */
-  #verhaal .wrap { max-width: 800px; text-align: center; }
-  .story { font-size: clamp(21px, 2.6vw, 26px); line-height: 1.55; color: var(--soft); white-space: pre-line; margin: 0; }
-  .members { margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 28px; }
-  .member img, .member .ph { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; margin: 0 auto 12px; background: #2A261F; }
-  .member .name { font-weight: 600; }
-  .member .role { font-size: 14px; color: var(--muted); }
+  /* De band */
+  #verhaal { position: relative; background: var(--bg) center / cover no-repeat; }
+  #verhaal::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(21,19,15,.94) 0%, rgba(21,19,15,.86) 50%, rgba(21,19,15,.7) 100%); }
+  #verhaal > .wrap { position: relative; }
+  .band { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 56px; align-items: center; }
+  .band > div { max-width: 640px; }
+  .band h2 { text-align: left; margin-bottom: 22px; }
+  .story { font-size: clamp(21px, 2.4vw, 25px); line-height: 1.5; color: var(--soft); white-space: pre-line; margin: 0; }
+  .leden { margin-top: 32px; border-top: 1px solid var(--line); padding-top: 22px; display: flex; flex-direction: column; gap: 14px; }
+  .lid { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 16px; }
+  .lid .wie { display: flex; align-items: center; gap: 14px; font-weight: 600; }
+  .lid img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+  .lid .wat { color: var(--muted); }
+  .band-foto { width: 100%; max-width: 440px; justify-self: center; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 4px; }
 
   /* Footer */
   footer { border-top: 1px solid var(--line); padding: 56px 0; }
   footer .wrap { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center; }
   .label { font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 6px; }
-  .mail { font-size: 20px; }
+  .mail { font-size: 20px; display: block; }
+  .tel { color: var(--soft); text-decoration: none; display: block; margin-top: 4px; }
   .socials { display: flex; flex-wrap: wrap; gap: 22px; font-size: 14px; }
   .copy { width: 100%; font-size: 13px; color: var(--muted); }
 
@@ -85,31 +109,37 @@
     section { padding: 72px 0; }
     .nav nav { gap: 18px; }
   }
+  @media (prefers-reduced-motion: reduce) { .hero-video { display: none; } }
 </style>
 </head>
 <body>
 
 <header class="hero" id="top">
+  <div class="hero-video" id="hero-video" aria-hidden="true"><div id="yt"></div></div>
   <div class="wrap nav">
     <a class="logo" href="#top" id="logo">DFR</a>
     <nav aria-label="Hoofdmenu">
       <a href="#tour" data-kop="menu_tour">Tour</a>
       <a href="#luister" data-kop="menu_luister">Luister</a>
-      <a href="#verhaal" data-kop="menu_verhaal">Verhaal</a>
-      <a href="#contact" data-kop="menu_contact">Contact</a>
+      <a href="#verhaal" data-kop="menu_verhaal">De band</a>
+      <a href="#contact" data-kop="menu_contact">Boekingen</a>
     </nav>
   </div>
   <div class="hero-body">
-    <h1 class="serif"><span data-text="bandnaam_regel1">Driftwood</span><br><em data-text="bandnaam_regel2">Folk Revival</em></h1>
+    <h1 class="serif" id="hero-titel"><span data-text="bandnaam_regel1">Driftwood</span><br><em data-text="bandnaam_regel2">Folk Revival</em></h1>
     <p data-text="slogan"></p>
-    <a class="btn" id="hero-knop" href="#luister">Luister</a>
   </div>
+  <a class="btn" id="hero-knop" href="#luister" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+    <span id="hero-knop-tekst">Watch videoclip “Fire”</span>
+  </a>
 </header>
 
 <main>
   <section id="tour">
     <div class="wrap">
       <h2 class="serif" data-kop="tour">Op tour</h2>
+      <img class="banner" id="tour-foto" alt="" hidden>
       <div class="bit-holder" id="bit-holder">
         <p class="bit-fallback">Agenda wordt geladen…</p>
       </div>
@@ -124,10 +154,13 @@
   </section>
 
   <section id="verhaal">
-    <div class="wrap">
-      <h2 class="serif" data-kop="verhaal">Ons verhaal</h2>
-      <p class="story serif" data-text="verhaal"></p>
-      <div class="members" id="leden"></div>
+    <div class="wrap band">
+      <div>
+        <h2 class="serif" data-kop="verhaal">De band</h2>
+        <p class="story serif" data-text="verhaal"></p>
+        <div class="leden" id="leden"></div>
+      </div>
+      <img class="band-foto" id="verhaal-foto" alt="" hidden>
     </div>
   </section>
 </main>
@@ -137,6 +170,7 @@
     <div>
       <span class="label" data-kop="contact">Boekingen &amp; pers</span>
       <a class="mail" id="mail" href="#"></a>
+      <a class="tel" id="tel" href="#" hidden></a>
     </div>
     <nav class="socials" id="socials" aria-label="Sociale media"></nav>
     <div class="copy">© <span id="jaar"></span> <span data-text="bandnaam">Driftwood Folk Revival</span></div>
@@ -154,7 +188,7 @@
   }
   function safeUrl(u) {
     if (!u) return '';
-    return /^(https?:|mailto:|\/|#)/i.test(u) ? u : '';
+    return /^(https?:|mailto:|tel:|\/|#)/i.test(u) ? u : '';
   }
 
   // Lettertypes die in Pages CMS te kiezen zijn, met de gewichten die Google Fonts voor elk heeft.
@@ -188,41 +222,64 @@
     document.documentElement.style.setProperty(cssVar, "'" + name + "', " + f[0]);
   }
   function isHex(v) { return /^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(v || ''); }
+  // "5:00" of "300" -> 300 seconden
+  function tijd(v) {
+    var d = String(v == null ? '' : v).trim().split(':').map(Number);
+    if (d.some(isNaN)) return 0;
+    return d.reduce(function (t, x) { return t * 60 + x; }, 0);
+  }
+  function youtubeId(u) {
+    var m = /(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/)([A-Za-z0-9_-]{11})/.exec(u || '');
+    return m ? m[1] : '';
+  }
+
+  var PREVIEW = false; // alleen true in de preview bij Claude
+  var BIT_FONT = 'Inter', BIT_ACCENT = '#E9A85A';
 
   function render(c) {
     useFont(c.lettertype_koppen, '--font-kop');
     useFont(c.lettertype_tekst, '--font-tekst');
+    if (FONTS[c.lettertype_tekst]) BIT_FONT = c.lettertype_tekst;
     if (isHex(c.accentkleur)) {
+      BIT_ACCENT = c.accentkleur;
       document.documentElement.style.setProperty('--accent', c.accentkleur);
       document.documentElement.style.setProperty('--accent-hover', c.accentkleur);
     }
     if (c.bandnaam) document.title = c.bandnaam;
 
-    var logo = document.getElementById('logo');
-    if (c.logo_afbeelding) {
-      logo.textContent = '';
-      var li = el('img'); li.src = c.logo_afbeelding; li.alt = c.bandnaam || 'Logo'; logo.appendChild(li);
-    } else if (c.logo_tekst) {
-      logo.textContent = c.logo_tekst;
-    }
+    document.querySelectorAll('[data-text]').forEach(function (n) {
+      var v = c[n.getAttribute('data-text')];
+      if (v) n.textContent = v;
+    });
     var k = c.kopjes || {};
     document.querySelectorAll('[data-kop]').forEach(function (n) {
       var v = k[n.getAttribute('data-kop')];
       if (v) n.textContent = v;
     });
 
-    document.querySelectorAll('[data-text]').forEach(function (n) {
-      var v = c[n.getAttribute('data-text')];
-      if (v) n.textContent = v;
-    });
+    // Logo linksboven: tekst
+    if (c.logo_tekst) document.getElementById('logo').textContent = c.logo_tekst;
 
-    if (c.hero_foto) {
-      document.querySelector('.hero').style.backgroundImage = 'url("' + encodeURI(c.hero_foto) + '")';
+    // Grote titel: logo-afbeelding als die er is, anders tekst
+    if (c.logo_afbeelding) {
+      var h1 = document.getElementById('hero-titel');
+      h1.textContent = '';
+      h1.appendChild(el('span', 'sr-only', c.bandnaam || 'Driftwood Folk Revival'));
+      var li = el('img', 'hero-logo'); li.src = c.logo_afbeelding; li.alt = ''; h1.appendChild(li);
     }
 
+    // Header: foto als achtergrond, video eroverheen
+    var hero = document.querySelector('.hero');
+    if (c.hero_foto) hero.style.backgroundImage = 'url("' + encodeURI(c.hero_foto) + '")';
     var knop = document.getElementById('hero-knop');
-    if (c.knop_tekst) knop.textContent = c.knop_tekst;
+    if (c.knop_tekst) document.getElementById('hero-knop-tekst').textContent = c.knop_tekst;
     if (safeUrl(c.knop_link)) knop.href = c.knop_link;
+    if (!/^https?:/i.test(knop.getAttribute('href'))) { knop.removeAttribute('target'); knop.removeAttribute('rel'); }
+    var vb = tijd(c.video_begin), ve = tijd(c.video_eind);
+    startVideo(youtubeId(c.hero_video), vb, ve > vb ? ve - vb : 20);
+
+    // Agenda-foto
+    if (c.tour_foto) { var tf = document.getElementById('tour-foto'); tf.src = c.tour_foto; tf.alt = c.tour_foto_omschrijving || ''; tf.hidden = false; tf.loading = 'lazy'; }
 
     // Releases
     var rel = document.getElementById('releases');
@@ -240,17 +297,26 @@
     // Bandleden
     var leden = document.getElementById('leden');
     (c.bandleden || []).forEach(function (m) {
-      var d = el('div', 'member');
-      if (m.foto) { var img = el('img'); img.src = m.foto; img.alt = m.naam || ''; img.loading = 'lazy'; d.appendChild(img); }
-      else d.appendChild(el('div', 'ph'));
-      d.appendChild(el('div', 'name', m.naam));
-      if (m.instrument) d.appendChild(el('div', 'role', m.instrument));
+      var d = el('div', 'lid');
+      var wie = el('span', 'wie');
+      if (m.foto) { var img = el('img'); img.src = m.foto; img.alt = ''; img.loading = 'lazy'; wie.appendChild(img); }
+      wie.appendChild(document.createTextNode(m.naam || ''));
+      d.appendChild(wie);
+      if (m.instrument) d.appendChild(el('span', 'wat', m.instrument));
       leden.appendChild(d);
     });
+    if (!leden.children.length) leden.hidden = true;
+
+    if (c.band_achtergrond) document.getElementById('verhaal').style.backgroundImage = 'url("' + encodeURI(c.band_achtergrond) + '")';
+    if (c.verhaal_foto) { var vf = document.getElementById('verhaal-foto'); vf.src = c.verhaal_foto; vf.alt = c.verhaal_foto_omschrijving || ''; vf.hidden = false; vf.loading = 'lazy'; }
 
     // Contact
     var mail = document.getElementById('mail');
     if (c.email) { mail.textContent = c.email; mail.href = 'mailto:' + c.email; }
+    if (c.telefoon) {
+      var tel = document.getElementById('tel');
+      tel.textContent = c.telefoon; tel.href = 'tel:' + c.telefoon.replace(/[^+\d]/g, ''); tel.hidden = false;
+    }
 
     var s = c.socials || {};
     var soc = document.getElementById('socials');
@@ -262,22 +328,48 @@
 
     if (c.seo_omschrijving) document.querySelector('meta[name=description]').content = c.seo_omschrijving;
 
-    if (FONTS[c.lettertype_tekst]) c_font = c.lettertype_tekst;
-    if (isHex(c.accentkleur)) BIT_ACCENT = c.accentkleur;
     loadBandsintown(c.bandsintown_artiest);
   }
 
+  // Stille, loopende achtergrondvideo van YouTube (zonder knoppen).
+  function startVideo(id, start, lengte) {
+    if (!id) return;
+    if (PREVIEW) { previewNote(document.querySelector('.hero-body'), 'Preview: hier speelt straks de video van Fire (vanaf ' + Math.floor(start / 60) + ':' + ('0' + Math.floor(start % 60)).slice(-2) + ', ' + lengte + ' seconden).'); return; }
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var eind = start + lengte;
+    var box = document.getElementById('hero-video');
+    window.onYouTubeIframeAPIReady = function () {
+      var player = new YT.Player('yt', {
+        videoId: id,
+        host: 'https://www.youtube-nocookie.com',
+        playerVars: { autoplay: 1, mute: 1, controls: 0, disablekb: 1, fs: 0, rel: 0, playsinline: 1,
+                      iv_load_policy: 3, modestbranding: 1, start: Math.floor(start), end: Math.ceil(eind) + 1 },
+        events: {
+          onReady: function (e) { e.target.mute(); e.target.seekTo(start, true); e.target.playVideo(); },
+          onStateChange: function (e) {
+            if (e.data === YT.PlayerState.PLAYING) box.classList.add('aan');
+            if (e.data === YT.PlayerState.ENDED) { e.target.seekTo(start, true); e.target.playVideo(); }
+          }
+        }
+      });
+      setInterval(function () {
+        if (player && player.getCurrentTime && player.getCurrentTime() >= eind - 0.25) player.seekTo(start, true);
+      }, 200);
+    };
+    var tag = document.createElement('script');
+    tag.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(tag);
+  }
+
   // Agenda: Bandsintown-widget. Optredens voer je in via Bandsintown for Artists (app of website).
-  var c_font = '';
-  var BIT_ACCENT = '#E9A85A';
   function loadBandsintown(artist) {
     var holder = document.getElementById('bit-holder');
+    holder.innerHTML = '';
+    if (PREVIEW) { previewNote(holder, 'Preview: hier komt de agenda van Bandsintown (' + (artist || 'geen artiestnaam') + ').'); return; }
     if (!artist) {
-      holder.innerHTML = '';
       holder.appendChild(el('p', 'bit-fallback', 'Binnenkort nieuwe optredens.'));
       return;
     }
-    holder.innerHTML = '';
     var a = document.createElement('a');
     a.className = 'bit-widget-initializer';
     var opts = {
@@ -288,7 +380,7 @@
       'link-color': BIT_ACCENT,
       'link-text-color': '#15130F',
       'popup-background-color': '#1F1C17',
-      'font': c_font || 'Inter',
+      'font': BIT_FONT,
       'display-local-dates': 'true',
       'language': 'nl'
     };
@@ -298,6 +390,12 @@
     sc.charset = 'utf-8';
     sc.src = 'https://widgetv3.bandsintown.com/main.min.js';
     document.body.appendChild(sc);
+  }
+
+  function previewNote(parent, text) {
+    var n = el('p', '', text);
+    n.style.cssText = 'margin:0;padding:10px 14px;border:1px dashed #E9A85A;border-radius:6px;color:#E9A85A;font-size:14px;text-align:center;background:rgba(21,19,15,.6)';
+    parent.appendChild(n);
   }
 
   document.getElementById('jaar').textContent = new Date().getFullYear();
