@@ -1,70 +1,86 @@
 {
   "bandnaam": "Driftwood Folk Revival",
-  "logo_tekst": "Driftwood Folk Revival",
+  "logo_tekst": "DFR",
+  "logo_afbeelding": "/uploads/logo-licht.webp",
   "bandnaam_regel1": "Driftwood",
   "bandnaam_regel2": "Folk Revival",
+  "slogan": "",
+  "hero_foto": "/uploads/hero-poster.webp",
+  "hero_video": "https://youtu.be/rJFCcFyaACs",
+  "video_begin": "5:00",
+  "video_eind": "5:50",
+  "knop_tekst": "Watch videoclip “Fire”",
+  "knop_link": "https://youtu.be/rJFCcFyaACs",
   "lettertype_koppen": "Cormorant Garamond",
   "lettertype_tekst": "Inter",
   "accentkleur": "#E9A85A",
   "kopjes": {
     "menu_tour": "Tour",
-    "menu_luister": "Music",
-    "menu_verhaal": "About",
-    "menu_contact": "Contact",
-    "tour": "Tourdata",
-    "luister": "Listen",
-    "verhaal": "About us",
-    "contact": "Bookings & Press"
+    "menu_luister": "Luister",
+    "menu_verhaal": "De band",
+    "menu_contact": "Boekingen",
+    "tour": "Op tour",
+    "luister": "Luister",
+    "verhaal": "De band",
+    "contact": "Boekingen & pers"
   },
-  "slogan": "a new blend of indiefolk",
-  "hero_foto": "/uploads/IMG_9643.jpg",
-  "knop_tekst": "Watch our musicvideo \" Fire\" ",
-  "knop_link": "https://youtu.be/rJFCcFyaACs",
   "bandsintown_artiest": "Driftwood Folk Revival",
+  "tour_foto": "",
+  "tour_foto_omschrijving": "",
   "releases": [
     {
       "titel": "Rise",
-      "info": "[2026 · Single]",
-      "hoes": "/uploads/Rise.jpg",
-      "link": "https://open.spotify.com/intl-nl/track/5TmnjhOxGFZqc3kp3IPnjs?si=7c0ca8b7775b45ee"
+      "info": "2026 · Single",
+      "hoes": "/uploads/rise.webp",
+      "link": "https://open.spotify.com/track/5TmnjhOxGFZqc3kp3IPnjs"
     },
     {
       "titel": "Eyes in the Fire",
-      "info": "[2026 · Single]",
-      "hoes": "/uploads/Kopie van Rise.jpg",
-      "link": "https://open.spotify.com/intl-nl/track/7qT1VddOpKHxPCX4hw28op?si=aa4422009da44f82"
+      "info": "2026 · Single",
+      "hoes": "/uploads/eyes-in-the-fire.webp",
+      "link": "https://open.spotify.com/track/7qT1VddOpKHxPCX4hw28op"
     },
     {
       "titel": "Skaraba",
-      "info": "[2024 · Single]",
-      "hoes": "/uploads/Scherm­afbeelding 2026-12-11 om 20.50.06.png",
-      "link": "https://open.spotify.com/intl-nl/track/5O4cISQO9aNExs76YD827d?si=265a1fbf452c4fd5"
+      "info": "2024 · Single",
+      "hoes": "/uploads/skaraba.webp",
+      "link": "https://open.spotify.com/track/5O4cISQO9aNExs76YD827d"
     }
   ],
-  "verhaal": "Vier kameraden, één gezamenlijke liefde: folk en americana met\neen guf balkan en een scheut punk. \n\n\nDriftwood Folk Revival speelt overal, van campings tot festivals.",
+  "verhaal": "Vier kameraden, één gezamenlijke liefde: folk en americana met een vleugje balkan en een scheut punk.\n\nOntstaan in de Noordkop van Nederland, omringd door water, waar de wind altijd wel ergens vandaan komt. Dat hoor je terug: rauw, eerlijk en met wat zand tussen de snaren.\n\nVerwacht geen gepolijste country, maar verweerd drijfhout dat onderweg zijn eigen verhaal heeft gemaakt.\n\nDriftwood Folk Revival speelt overal, van campings tot festivals.",
+  "verhaal_foto": "",
+  "verhaal_foto_omschrijving": "",
+  "band_achtergrond": "/uploads/band-zwartwit.webp",
   "bandleden": [
     {
       "naam": "Davor Visser",
-      "instrument": "[Zang, gitaar]"
-    },
-    {
-      "naam": "Toine Ramler",
-      "instrument": "[Zang, Gitaar]"
+      "instrument": "Zang, gitaar, banjo",
+      "foto": ""
     },
     {
       "naam": "Arnoud Deyll",
-      "instrument": "[Trekzak, mondharmonica]"
+      "instrument": "Mondharmonica, trekzak",
+      "foto": ""
+    },
+    {
+      "naam": "Toine Ramler",
+      "instrument": "Gitaar",
+      "foto": ""
     },
     {
       "naam": "Kas van Diepen",
-      "instrument": "[Contrabas]"
+      "instrument": "Bas",
+      "foto": ""
     }
   ],
   "email": "info@driftwoodfolkrevival.nl",
+  "telefoon": "+31 6 11 24 99 37",
   "socials": {
     "instagram": "https://www.instagram.com/driftwoodfolkrevival/",
-    "spotify": "https://open.spotify.com/intl-nl/artist/0gKdrZHFXCopgKhpL21wNO?si=r1SQmVvwRWWZM32nw37UOQ",
-    "youtube": "https://www.youtube.com/channel/UC-tOJ8xhosvzjFnMED5Vwlw"
+    "facebook": "",
+    "spotify": "https://open.spotify.com/artist/0gKdrZHFXCopgKhpL21wNO",
+    "youtube": "https://www.youtube.com/@DriftwoodFolkRevival",
+    "bandcamp": ""
   },
-  "seo_omschrijving": "Driftwood Folk Revival – folkband. Optredens, muziek en boekingen."
+  "seo_omschrijving": "Driftwood Folk Revival – folk en americana met een vleugje balkan en een scheut punk. Optredens, muziek en boekingen."
 }
