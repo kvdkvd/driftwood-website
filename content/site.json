@@ -2,15 +2,8 @@
   "bandnaam": "Driftwood Folk Revival",
   "logo_tekst": "DFR",
   "logo_afbeelding": "/uploads/logo-licht.webp",
-  "bandnaam_regel1": "Driftwood",
-  "bandnaam_regel2": "Folk Revival",
-  "slogan": "",
-  "hero_foto": "/uploads/hero-poster.webp",
-  "hero_video": "https://youtu.be/rJFCcFyaACs",
-  "video_begin": "5:00",
-  "video_eind": "5:50",
-  "knop_tekst": "Watch videoclip “Fire”",
-  "knop_link": "https://youtu.be/rJFCcFyaACs",
+  "bandnaam_regel1": " ",
+  "bandnaam_regel2": " ",
   "lettertype_koppen": "Cormorant Garamond",
   "lettertype_tekst": "Inter",
   "accentkleur": "#E9A85A",
@@ -24,9 +17,13 @@
     "verhaal": "De band",
     "contact": "Boekingen & pers"
   },
+  "hero_foto": "/uploads/hero-poster.webp",
+  "hero_video": "https://youtu.be/rJFCcFyaACs",
+  "video_begin": "5:00",
+  "video_eind": "5:50",
+  "knop_tekst": "Watch videoclip “Fire”",
+  "knop_link": "https://youtu.be/rJFCcFyaACs",
   "bandsintown_artiest": "Driftwood Folk Revival",
-  "tour_foto": "",
-  "tour_foto_omschrijving": "",
   "releases": [
     {
       "titel": "Rise",
@@ -48,39 +45,31 @@
     }
   ],
   "verhaal": "Vier kameraden, één gezamenlijke liefde: folk en americana met een vleugje balkan en een scheut punk.\n\nOntstaan in de Noordkop van Nederland, omringd door water, waar de wind altijd wel ergens vandaan komt. Dat hoor je terug: rauw, eerlijk en met wat zand tussen de snaren.\n\nVerwacht geen gepolijste country, maar verweerd drijfhout dat onderweg zijn eigen verhaal heeft gemaakt.\n\nDriftwood Folk Revival speelt overal, van campings tot festivals.",
-  "verhaal_foto": "",
-  "verhaal_foto_omschrijving": "",
   "band_achtergrond": "/uploads/band-zwartwit.webp",
   "bandleden": [
     {
       "naam": "Davor Visser",
-      "instrument": "Zang, gitaar, banjo",
-      "foto": ""
+      "instrument": "Zang, gitaar, banjo"
     },
     {
       "naam": "Arnoud Deyll",
-      "instrument": "Mondharmonica, trekzak",
-      "foto": ""
+      "instrument": "Mondharmonica, trekzak"
     },
     {
       "naam": "Toine Ramler",
-      "instrument": "Gitaar",
-      "foto": ""
+      "instrument": "Gitaar"
     },
     {
       "naam": "Kas van Diepen",
-      "instrument": "Bas",
-      "foto": ""
+      "instrument": "Bas"
     }
   ],
   "email": "info@driftwoodfolkrevival.nl",
   "telefoon": "+31 6 11 24 99 37",
   "socials": {
     "instagram": "https://www.instagram.com/driftwoodfolkrevival/",
-    "facebook": "",
     "spotify": "https://open.spotify.com/artist/0gKdrZHFXCopgKhpL21wNO",
-    "youtube": "https://www.youtube.com/@DriftwoodFolkRevival",
-    "bandcamp": ""
+    "youtube": "https://www.youtube.com/@DriftwoodFolkRevival"
   },
   "seo_omschrijving": "Driftwood Folk Revival – folk en americana met een vleugje balkan en een scheut punk. Optredens, muziek en boekingen."
 }
