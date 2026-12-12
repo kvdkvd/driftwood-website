@@ -76,6 +76,7 @@
   .release { display: flex; flex-direction: column; gap: 12px; color: var(--text); text-decoration: none; }
   .release .cover { aspect-ratio: 1; width: 100%; object-fit: cover; border-radius: 4px; background: #2A261F; transition: transform .3s ease; }
   .release:hover .cover { transform: translateY(-4px); }
+  .release .txt { display: flex; flex-direction: column; gap: 4px; }
   .release .title { font-size: 28px; line-height: 1.1; }
   .release .meta { font-size: 14px; color: var(--muted); }
   .release:hover .title { color: var(--accent); }
@@ -104,10 +105,27 @@
   .socials { display: flex; flex-wrap: wrap; gap: 22px; font-size: 14px; }
   .copy { width: 100%; font-size: 13px; color: var(--muted); }
 
-  @media (max-width: 600px) {
+  .menu-knop { display: none; }
+  .hero-video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+  /* Alleen mobiel */
+  @media (max-width: 700px) {
     .wrap { padding: 0 20px; }
     section { padding: 72px 0; }
-    .nav nav { gap: 18px; }
+    .logo { display: none; }
+    .nav { justify-content: flex-end; padding-top: 16px; padding-bottom: 16px; }
+    .menu-knop { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: rgba(21,19,15,.45); color: var(--text); border: 1px solid rgba(237,230,218,.25); border-radius: 6px; cursor: pointer; }
+    .menu-knop svg { width: 24px; height: 24px; }
+    .nav nav { display: none; position: absolute; top: 76px; left: 16px; right: 16px; flex-direction: column; gap: 0; padding: 8px 20px; background: rgba(21,19,15,.97); border: 1px solid var(--line); border-radius: 8px; }
+    .nav.open nav { display: flex; }
+    .nav nav a { padding: 14px 0; font-size: 15px; border-bottom: 1px solid var(--line); }
+    .nav nav a:last-child { border-bottom: 0; }
+    .hero .btn { left: 50%; right: auto; bottom: 28px; transform: translateX(-50%); white-space: nowrap; }
+    .releases { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .release { flex-direction: row; align-items: center; gap: 18px; }
+    .release .cover { width: 104px; flex: none; }
+    .release:hover .cover { transform: none; }
+    .release .title { font-size: 24px; }
   }
   @media (prefers-reduced-motion: reduce) { .hero-video { display: none; } }
 </style>
@@ -118,7 +136,10 @@
   <div class="hero-video" id="hero-video" aria-hidden="true"><div id="yt"></div></div>
   <div class="wrap nav">
     <a class="logo" href="#top" id="logo">DFR</a>
-    <nav aria-label="Hoofdmenu">
+    <button class="menu-knop" id="menu-knop" type="button" aria-expanded="false" aria-controls="hoofdmenu" aria-label="Menu openen">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav aria-label="Hoofdmenu" id="hoofdmenu">
       <a href="#tour" data-kop="menu_tour">Tour</a>
       <a href="#luister" data-kop="menu_luister">Luister</a>
       <a href="#verhaal" data-kop="menu_verhaal">De band</a>
@@ -276,7 +297,9 @@
     if (safeUrl(c.knop_link)) knop.href = c.knop_link;
     if (!/^https?:/i.test(knop.getAttribute('href'))) { knop.removeAttribute('target'); knop.removeAttribute('rel'); }
     var vb = tijd(c.video_begin), ve = tijd(c.video_eind);
-    startVideo(youtubeId(c.hero_video), vb, ve > vb ? ve - vb : 20);
+    var mobiel = window.matchMedia && window.matchMedia('(max-width: 700px)').matches;
+    if (mobiel && c.hero_video_mobiel) startMp4(c.hero_video_mobiel, c.hero_foto);
+    else if (!mobiel) startVideo(youtubeId(c.hero_video), vb, ve > vb ? ve - vb : 20); // op mobiel alleen de foto
 
     // Agenda-foto
     if (c.tour_foto) { var tf = document.getElementById('tour-foto'); tf.src = c.tour_foto; tf.alt = c.tour_foto_omschrijving || ''; tf.hidden = false; tf.loading = 'lazy'; }
@@ -288,8 +311,10 @@
       if (safeUrl(r.link)) { a.href = r.link; a.target = '_blank'; a.rel = 'noopener'; }
       if (r.hoes) { var img = el('img', 'cover'); img.src = r.hoes; img.alt = 'Hoes van ' + (r.titel || 'release'); img.loading = 'lazy'; a.appendChild(img); }
       else { a.appendChild(el('div', 'cover')); }
-      a.appendChild(el('div', 'title serif', r.titel));
-      if (r.info) a.appendChild(el('div', 'meta', r.info));
+      var txt = el('div', 'txt');
+      txt.appendChild(el('div', 'title serif', r.titel));
+      if (r.info) txt.appendChild(el('div', 'meta', r.info));
+      a.appendChild(txt);
       rel.appendChild(a);
     });
     if (!rel.children.length) document.getElementById('luister').hidden = true;
@@ -329,6 +354,21 @@
     if (c.seo_omschrijving) document.querySelector('meta[name=description]').content = c.seo_omschrijving;
 
     loadBandsintown(c.bandsintown_artiest);
+  }
+
+  // Mobiel: eigen kort videobestand (mp4), stil en loopend. Werkt betrouwbaarder op telefoons dan YouTube.
+  function startMp4(src, poster) {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var box = document.getElementById('hero-video');
+    if (PREVIEW) { previewNote(document.querySelector('.hero-body'), 'Preview: hier speelt op mobiel het videobestand.'); return; }
+    var v = document.createElement('video');
+    v.muted = true; v.defaultMuted = true; v.autoplay = true; v.loop = true; v.playsInline = true;
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('preload', 'auto');
+    if (poster) v.poster = poster;
+    v.src = src;
+    v.addEventListener('playing', function () { box.classList.add('aan'); });
+    box.appendChild(v);
+    var p = v.play(); if (p && p.catch) p.catch(function () {});
   }
 
   // Stille, loopende achtergrondvideo van YouTube (zonder knoppen).
@@ -397,6 +437,16 @@
     n.style.cssText = 'margin:0;padding:10px 14px;border:1px dashed #E9A85A;border-radius:6px;color:#E9A85A;font-size:14px;text-align:center;background:rgba(21,19,15,.6)';
     parent.appendChild(n);
   }
+
+  var navBox = document.querySelector('.nav'), menuKnop = document.getElementById('menu-knop');
+  menuKnop.addEventListener('click', function () {
+    var open = navBox.classList.toggle('open');
+    menuKnop.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuKnop.setAttribute('aria-label', open ? 'Menu sluiten' : 'Menu openen');
+  });
+  document.querySelectorAll('#hoofdmenu a').forEach(function (a) {
+    a.addEventListener('click', function () { navBox.classList.remove('open'); menuKnop.setAttribute('aria-expanded', 'false'); });
+  });
 
   document.getElementById('jaar').textContent = new Date().getFullYear();
 
